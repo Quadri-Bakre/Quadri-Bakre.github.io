@@ -66,8 +66,11 @@ contact_form: true
                 <h2 class="section-header">SELECTED WORK</h2>
                 <p class="section-sub">A few recent projects. Each one opens a case study with the design, the build and how it was tested.</p>
 
-                <div class="grid-3" style="margin-bottom: 0;">
-                    {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
+                {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
+                {%- comment -%} Two per row when there are 2 or 4 projects (so none sits alone on a row), otherwise three. {%- endcomment -%}
+                {%- assign work_cols = "grid-3" %}
+                {%- if featured.size == 2 or featured.size == 4 %}{% assign work_cols = "grid-2" %}{% endif %}
+                <div class="{{ work_cols }}" style="margin-bottom: 0;">
                     {%- for project in featured %}
                     {% include project-card.html project=project style="home" %}
                     {%- endfor %}
