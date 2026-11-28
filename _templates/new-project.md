@@ -14,6 +14,9 @@ hero_alt: Short description of the main photo
 # hero_fit: whole
 # Optional: the card on the Home and Work pages follows hero_fit. To set it separately:
 # card_fit: whole
+# Optional: a second photo beside the main one in the banner (and on the card). Good for two portrait photos.
+# hero_pair: /assets/images/projects/project-name/second.jpg
+# hero_pair_alt: Short description of the second photo
 
 hardware:
   - First item

@@ -7,11 +7,13 @@
 {%- assign alt = p.card_alt | default: p.hero_alt -%}
 {%- comment -%} card_fit: whole shows the whole picture; it follows hero_fit unless set. {%- endcomment -%}
 {%- assign fit = p.card_fit | default: p.hero_fit -%}
+{%- comment -%} A case study with hero_pair shows both photos side by side on its card too (unless card_image is set). {%- endcomment -%}
+{%- assign pair = nil -%}{%- unless p.card_image -%}{%- assign pair = p.hero_pair -%}{%- endunless -%}
 {%- if include.style == "home" %}
                     <div class="portfolio-card">
                         <a href="{{ p.url }}">
-                            <div class="portfolio-img-wrapper{% if fit == 'whole' %} card-img-whole{% endif %}">
-                                <img src="{{ img }}" alt="{{ alt }}" loading="lazy">
+                            <div class="portfolio-img-wrapper{% if pair %} card-img-pair{% elsif fit == 'whole' %} card-img-whole{% endif %}">
+                                <img src="{{ img }}" alt="{{ alt }}" loading="lazy">{% if pair %}<img src="{{ pair }}" alt="{{ p.hero_pair_alt }}" loading="lazy">{% endif %}
                             </div>
                         </a>
                         <h4 class="bold-text">{{ p.title }}</h4>
@@ -21,8 +23,8 @@
 {%- else %}
                 <div class="project-card">
                     <a href="{{ p.url }}">
-                        <div class="img-wrapper{% if fit == 'whole' %} card-img-whole{% endif %}">
-                            <img src="{{ img }}" alt="{{ alt }}" loading="lazy">
+                        <div class="img-wrapper{% if pair %} card-img-pair{% elsif fit == 'whole' %} card-img-whole{% endif %}">
+                            <img src="{{ img }}" alt="{{ alt }}" loading="lazy">{% if pair %}<img src="{{ pair }}" alt="{{ p.hero_pair_alt }}" loading="lazy">{% endif %}
                         </div>
                     </a>
                     <h4>{{ p.title }}</h4>

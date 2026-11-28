@@ -14,7 +14,8 @@ summary: One converged network for audio, control, TV and owner and guest intern
 
 hero: /assets/images/yacht/yacht-rack-front.jpg
 hero_alt: Front of the finished rack, with power distribution, network switch, Crestron control processor and four Crestron NAX units
-hero_fit: whole
+hero_pair: /assets/images/yacht/yacht-speaker-outputs.jpg
+hero_pair_alt: Labelled speaker outputs on an amplifier
 
 hardware:
   - Cisco Layer 3 core switch

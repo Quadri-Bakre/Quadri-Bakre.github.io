@@ -23,8 +23,12 @@ layout: default
             </div>
         </div>
 
-        <div class="cs-hero-img{% if page.hero_fit == 'whole' %} cs-hero-whole{% endif %}">
+        {%- comment -%} hero_pair: a second photo shown beside the main one (good for two portrait photos). {%- endcomment -%}
+        <div class="cs-hero-img{% if page.hero_pair %} cs-hero-pair{% elsif page.hero_fit == 'whole' %} cs-hero-whole{% endif %}">
             <img src="{{ page.hero }}" alt="{{ page.hero_alt }}"{% if page.hero_position %} style="object-position: {{ page.hero_position }};"{% endif %}>
+            {%- if page.hero_pair %}
+            <img src="{{ page.hero_pair }}" alt="{{ page.hero_pair_alt }}"{% if page.hero_pair_position %} style="object-position: {{ page.hero_pair_position }};"{% endif %}>
+            {%- endif %}
         </div>
 
         {%- assign has_sidebar = false %}{% if page.hardware or page.software %}{% assign has_sidebar = true %}{% endif %}
