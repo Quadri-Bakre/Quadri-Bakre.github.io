@@ -1,0 +1,17 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A list of every page, for search engines. Built automatically: new pages and case studies are added by themselves. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages %}{% unless p.sitemap == false or p.url contains '.xml' or p.url contains '.txt' or p.url contains '.css' %}
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endunless %}{% endfor %}
+{%- for p in site.projects %}
+  <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+{%- for p in site.capabilities %}
+  <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+</urlset>

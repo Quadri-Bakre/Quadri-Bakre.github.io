@@ -16,7 +16,7 @@ summary: A 42U primary rack for a multi-floor home, with centralised audio routi
 # Keeps the page at its original web address
 permalink: /residential_av_rack.html
 
-hero: /assets/images/Residential AV Rack.png
+hero: /assets/images/residential-av-rack/residential-banner.png
 hero_alt: Residential AV and Network Rack
 
 hardware:

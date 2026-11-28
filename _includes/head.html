@@ -4,6 +4,23 @@
 {% include theme-script.html %}
     <title>{% if page.title %}{{ page.title }} | {{ site.data.profile.name }}{% else %}{{ site.data.profile.name }} | {{ site.data.profile.headline }}{% endif %}</title>
 
+    {%- comment -%} What search engines and link previews (LinkedIn, X, WhatsApp) show for this page {%- endcomment -%}
+    {%- assign seo_desc = page.summary | default: page.description | default: site.data.profile.description | strip_html | strip_newlines | truncate: 160 %}
+    {%- if page.title %}{% assign seo_title = page.title | append: " | " | append: site.data.profile.name %}{% else %}{% assign seo_title = site.data.profile.name | append: " | " | append: site.data.profile.headline %}{% endif %}
+    {%- assign seo_image = page.social_image | default: page.hero | default: "/assets/images/social-preview.png" %}
+    <meta name="description" content="{{ seo_desc | escape }}">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.data.profile.name }}">
+    <meta property="og:title" content="{{ seo_title | escape }}">
+    <meta property="og:description" content="{{ seo_desc | escape }}">
+    <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <meta property="og:image" content="{{ seo_image | uri_escape | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
     <!-- Space Mono is stored on this site (assets/fonts), so no visitor details go to Google -->
     <link rel="preload" href="/assets/fonts/space-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
 

@@ -1,5 +1,5 @@
     <footer style="background-color: var(--bg-slate);">
-        <div class="marquee-wrapper" style="background-color: var(--bg-slate);">
+        <div class="marquee-wrapper" style="background-color: var(--bg-slate);" aria-hidden="true">
             <div class="marquee-text bold-text" style="color: var(--text-white);">
                 {% for pass in (1..2) %}{% for item in site.data.profile.marquee %}{{ item }} &nbsp;•&nbsp; {% endfor %}{% endfor %}
             </div>
@@ -14,7 +14,8 @@
 
             <div style="text-align: center;">
                 <p class="bold-text" style="font-size: 1rem; color: var(--text-grey);">&copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name }}. All Rights Reserved. | <a href="/privacy-policy.html" style="color: var(--text-grey); text-decoration: underline;">Privacy Policy</a></p>
-                <p class="bold-text" style="font-size: 1rem; margin-top: 0.3rem; color: var(--accent-mint);">{{ site.data.profile.footer_status }}</p>
+                <!-- The date the site was last published: filled in automatically by Jekyll each time it builds -->
+                <p class="bold-text" style="font-size: 1rem; margin-top: 0.3rem; color: var(--accent-mint);">LAST UPDATED: {{ site.time | date: "%-d %B %Y" | upcase }}</p>
             </div>
 
             <div class="social-icons">
