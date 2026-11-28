@@ -1,7 +1,6 @@
 ---
 layout: default
 nav: home
-contact_form: true
 ---
 
     <div class="section-wrapper-dark" style="padding-top: 0;">
@@ -174,7 +173,7 @@ contact_form: true
                 <h2 class="section-header" style="text-transform: uppercase; font-size: 3.5rem; line-height: 1.1; border-bottom: 1px solid rgba(0,255,204,0.3); padding-bottom: 1.25rem; margin-bottom: 2.5rem; color: var(--text-white);">Get In Touch.</h2>
                 
                 <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2.5rem; color: var(--text-grey);">
-                    Have questions about a specific rack build, my open-source AV tools, or system programming workflows? I am always open to connecting with industry peers to discuss AV engineering, control logic, and tech integration. Drop me a message below.
+                    Have questions about a specific rack build, Afara (my commissioning tool), or system programming workflows? I am always open to connecting with industry peers to discuss AV engineering, control logic, and tech integration. Drop me a message below.
                 </p>
 
                 <div class="lorem-block" style="margin-bottom: 1.5rem;">
@@ -195,53 +194,11 @@ contact_form: true
                 </div>
             </div>
             
-            <div class="contact-form-container">
+            <div class="contact-box">
                 <h2>Send A Message</h2>
-                <p>Reach out with general questions, thoughts on my engineering blog, or feedback regarding my GitHub repositories.</p>
-                
-                <form action="https://api.web3forms.com/submit" method="POST" autocomplete="off">
-                    
-                    <input type="hidden" name="access_key" value="00575ca7-0cd8-4cc7-bb08-80053ef7bff9">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>First Name</label>
-                            <input type="text" name="firstName" placeholder="Enter your first name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Last Name</label>
-                            <input type="text" name="lastName" placeholder="Enter your last name" required>
-                        </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 1.875rem;">
-                        <label>Email Address *</label>
-                        <input type="email" name="email" placeholder="Enter your email" required>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 1.875rem;">
-                        <label>Topic *</label>
-                        <select name="topic" required>
-                            <option value="" disabled selected hidden>Select a topic...</option>
-                            <option value="general">General Question / Networking</option>
-                            <option value="opensource">Open-Source Software / GitHub</option>
-                            <option value="commissioning">AV Commissioning</option>
-                            <option value="programming">System Programming</option>
-                            <option value="blog">Blog Feedback</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Message *</label>
-                        <textarea name="message" rows="5" placeholder="How can I help you?" required></textarea>
-                    </div>
-
-                    <div class="h-captcha" data-captcha="true" style="margin-top: 1.5rem;"></div>
-
-                    <button type="submit" class="btn-submit">SEND &rarr;</button>
-
-                    <p style="font-size: 0.8rem; color: var(--text-grey); margin-top: 1.5rem; text-align: center; font-family: var(--font-apple);">
-                        By submitting this form, you consent to having this website process your information to respond to your inquiry in accordance with our <a href="privacy-policy.html" style="text-decoration: underline;">Privacy Policy</a>.
-                    </p>
-                </form>
+                <p>The quickest way to reach me is by email. The button opens your own email app with my address filled in.</p>
+                <a href="mailto:{{ site.data.profile.email }}?subject=Message%20from%20quadribakre.com" class="btn-submit">EMAIL ME &rarr;</a>
+                <p class="contact-note">Or copy the address: <span class="contact-address">{{ site.data.profile.email }}</span></p>
             </div>
 
         </div>

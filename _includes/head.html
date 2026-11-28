@@ -4,8 +4,7 @@
 {% include theme-script.html %}
     <title>{% if page.title %}{{ page.title }} | {{ site.data.profile.name }}{% else %}{{ site.data.profile.name }} | {{ site.data.profile.headline }}{% endif %}</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Space Mono is stored on this site (assets/fonts), so no visitor details go to Google -->
+    <link rel="preload" href="/assets/fonts/space-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="/assets/css/style.css">
