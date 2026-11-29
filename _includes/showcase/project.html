@@ -1,0 +1,33 @@
+{%- comment -%}
+One case study in a showcase: its banner with title and summary, some gallery photos, and its diagram.
+Use: {% include showcase/project.html project=p photos=4 %}  (photos = how many gallery photos, default 4)
+{%- endcomment -%}
+{%- assign p = include.project %}
+{%- assign photos = include.photos | default: 4 %}
+    <section class="slide">
+        <div class="bg" data-bg="{{ p.hero }}"></div>
+        <img class="fg" data-src="{{ p.hero }}" alt="{{ p.hero_alt | escape }}">
+        <div class="caption">
+            <div class="tag">{{ p.category | upcase }}{% if p.status %} · {{ p.status | upcase }}{% endif %}</div>
+            <h2>{{ p.title }}</h2>
+            <p>{{ p.summary }}</p>
+        </div>
+    </section>
+    {%- for g in p.gallery limit: photos %}
+    <section class="slide">
+        <div class="bg" data-bg="{{ g.image }}"></div>
+        <img class="fg" data-src="{{ g.image }}" alt="{{ g.alt | escape }}">
+        {%- if g.caption %}
+        <div class="caption">
+            <div class="tag">{{ p.title | upcase }}</div>
+            <p>{{ g.caption }}</p>
+        </div>
+        {%- endif %}
+    </section>
+    {%- endfor %}
+    {%- if p.diagram %}
+    <section class="slide text-slide">
+        <div class="diagram-box">{% include {{ p.diagram }} %}</div>
+        <div class="diagram-cap">{{ p.title | upcase }} · {{ p.diagram_caption | upcase }}</div>
+    </section>
+    {%- endif %}

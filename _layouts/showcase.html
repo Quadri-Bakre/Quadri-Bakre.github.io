@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+{%- comment -%}
+Shared design for the full-screen slideshows (/showcase/ and /showcase/all/).
+Each page only lists its slides; the look and the timing are here.
+{%- endcomment %}
+{% include head.html %}
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.setAttribute('data-theme', 'dark');</script>
+    <style>
+        /* The blog's logo font (SIL Open Font Licence, assets/fonts/OFL-JetBrains-Mono.txt), only loaded when a blog slide shows */
+        @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/jetbrains-mono-600.woff2') format('woff2'); }
+
+        html, body { height: 100%; overflow: hidden; }
+        body { background: #0d1117; cursor: none; margin: 0; }
+
+        .show { position: fixed; inset: 0; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease-in-out; display: flex; align-items: center; justify-content: center; }
+        /* Cross-fade: the new slide fades in on top while the old one stays fully visible underneath,
+           so the screen never dips to dark between pictures */
+        .slide.active { opacity: 1; z-index: 2; }
+        .slide.leaving { opacity: 1; z-index: 1; transition: none; }
+
+        /* Photo slides: a blurred copy fills the screen, the real photo sits on top uncropped,
+           so portrait and landscape pictures both look right on any screen. */
+        .slide .bg { position: absolute; inset: -5%; background-size: cover; background-position: center; filter: blur(40px) brightness(0.35); }
+        .slide .fg { position: relative; max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; will-change: transform; backface-visibility: hidden; }
+        /* The zoom: quick at first, then easing off (as in the first version). It holds while the slide fades out, so the picture never snaps back */
+        .slide.active .fg, .slide.leaving .fg { animation: drift 9s ease-out forwards; }
+        @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+        .caption {
+            position: absolute; left: 4vw; bottom: 9vh; max-width: 46vw;
+            background: rgba(13, 17, 23, 0.82); border-left: 3px solid #00FFCC;
+            padding: 1.4vw 1.8vw; opacity: 0; transform: translateY(12px);
+            transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
+        }
+        .slide.active .caption { opacity: 1; transform: none; }
+        .caption .tag { font-family: var(--font-mono); color: #00FFCC; font-size: 0.85rem; letter-spacing: 0.15em; }
+        .caption h2 { font-size: 1.9rem; line-height: 1.25; margin: 0.4rem 0; color: #ffffff; }
+        .caption p { color: #d0d0d0; font-size: 1.05rem; margin: 0; }
+        /* Blog posts get a white edge and label, so they're easy to tell from case studies */
+        .caption.blog { border-left-color: #ffffff; }
+        .caption.blog .tag { color: #ffffff; }
+        .caption.blog .tag span { color: #00FFCC; }
+        .caption .link { font-family: var(--font-mono); color: #8b949e; font-size: 0.8rem; margin-top: 0.6rem; }
+
+        /* Text slides */
+        .text-slide { flex-direction: column; text-align: center; padding: 0 8vw; background: #161b22; }
+        .prompt { font-family: var(--font-mono); color: #00FFCC; font-size: 1.2rem; min-height: 1.6em; }
+        .prompt::after { content: '_'; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .big-name { font-family: var(--font-mono); color: #ffffff; font-size: 5rem; letter-spacing: 0.05em; margin: 1.5rem 0 0.5rem; }
+        .big-name.smaller { font-size: 3.6rem; margin: 0.6rem 0; }
+        .sub { font-family: var(--font-mono); color: #00FFCC; font-size: 1.4rem; }
+        .strap { color: #8b949e; font-family: var(--font-mono); font-size: 0.95rem; margin-top: 2rem; letter-spacing: 0.1em; }
+
+        .cap-heading { font-family: var(--font-mono); color: #8b949e; letter-spacing: 0.2em; margin-bottom: 2.5rem; }
+        .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; width: 100%; max-width: 70rem; }
+        .cap-grid div {
+            font-family: var(--font-mono); font-weight: 700; color: #ffffff; font-size: 1.3rem;
+            border: 1px solid rgba(0, 255, 204, 0.35); background: #21262d; padding: 1.4rem 1rem;
+            opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .slide.active .cap-grid div { opacity: 1; transform: none; }
+        {%- for c in site.data.capabilities %}
+        .slide.active .cap-grid div:nth-child({{ forloop.index }}) { transition-delay: {{ forloop.index | times: 0.35 }}s; }
+        {%- endfor %}
+
+        .diagram-box { background: #ffffff; padding: 2vh 2vw; height: 78vh; aspect-ratio: 800 / 650; max-width: 90vw; }
+        .diagram-box svg { width: 100%; height: 100%; display: block; }
+        .diagram-cap { font-family: var(--font-mono); color: #8b949e; margin-top: 1.5vh; font-size: 0.9rem; }
+
+        /* Always on screen */
+        .brand, .clock { position: fixed; top: 3vh; z-index: 5; font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0.15em; }
+        .brand { left: 4vw; color: #ffffff; transition: opacity 0.8s ease; } .brand span { color: #00FFCC; }
+        .brand.hidden { opacity: 0; }
+        /* On blog slides the top left shows the blog's own logo, in its dark-theme colours */
+        .brand-blog { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-weight: 600; font-size: 1.25rem; letter-spacing: 0; color: #e6edf3; top: 2.6vh; }
+        .brand-blog span { color: #2dd4bf; }
+        .clock { right: 4vw; color: #8b949e; }
+
+        /* Gentler version for anyone who has reduced motion turned on */
+        @media (prefers-reduced-motion: reduce) {
+            .slide.active .fg { animation: none; }
+            .prompt::after { animation: none; }
+            .caption, .cap-grid div { transition: opacity 0.8s ease; transform: none; }
+        }
+        @media (max-aspect-ratio: 1/1) {
+            .caption { max-width: 88vw; right: 4vw; }
+            .cap-grid { grid-template-columns: repeat(2, 1fr); }
+            .big-name { font-size: 3rem; }
+            .big-name.smaller { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="brand" id="brand-portfolio">QUADRI <span>BAKRE</span></div>
+<div class="brand brand-blog hidden" id="brand-blog" aria-hidden="true">quad<span>av</span>pro<span>_</span></div>
+<div class="clock" id="clock"></div>
+
+<main class="show" id="show" aria-label="Slideshow of my work"{% if page.shuffle %} data-shuffle{% endif %}>
+{{ content }}
+</main>
+
+<script>
+    (function () {
+        var params = new URLSearchParams(location.search);
+        var seconds = Math.max(3, parseInt(params.get('s'), 10) || 10);
+        // Fade time: 1.5 seconds, or ?f=2 in the address to try another (0.3 to 5)
+        var fade = Math.min(5, Math.max(0.3, parseFloat(params.get('f')) || 1.5));
+        var show = document.getElementById('show');
+        var brandPortfolio = document.getElementById('brand-portfolio');
+        var brandBlog = document.getElementById('brand-blog');
+        var slides = [], i = -1, timer = null;
+
+        // The order of the slides. On a page with "shuffle: true", the opening slides stay first and the
+        // closing slides stay last; the groups in between (a case study with its photos, or a blog post)
+        // are mixed into a new random order every time the slideshow comes round.
+        function order() {
+            var head = [], groups = [], tail = [];
+            Array.prototype.forEach.call(show.children, function (el) {
+                if (el.classList.contains('unit')) groups.push(el);
+                else (groups.length ? tail : head).push(el);
+            });
+            if (show.hasAttribute('data-shuffle')) {
+                for (var k = groups.length - 1; k > 0; k--) {
+                    var r = Math.floor(Math.random() * (k + 1)), t = groups[k];
+                    groups[k] = groups[r]; groups[r] = t;
+                }
+            }
+            var list = [];
+            head.concat(groups, tail).forEach(function (el) {
+                if (el.classList.contains('slide')) list.push(el);
+                else list = list.concat(Array.prototype.slice.call(el.querySelectorAll('.slide')));
+            });
+            return list;
+        }
+
+        // Pictures load only when their slide is next, so the page starts quickly
+        function load(n) {
+            var s = slides[n % slides.length];
+            var img = s.querySelector('.fg'), bg = s.querySelector('.bg');
+            if (img && !img.src) img.src = img.getAttribute('data-src');
+            if (bg && !bg.style.backgroundImage) bg.style.backgroundImage = 'url("' + bg.getAttribute('data-bg') + '")';
+        }
+
+        // Types the "> ..." line on the first and last slides
+        function type(el) {
+            var text = el.getAttribute('data-text'), n = 0;
+            el.textContent = '';
+            var t = setInterval(function () {
+                el.textContent = text.slice(0, ++n);
+                if (n >= text.length) clearInterval(t);
+            }, 70);
+        }
+
+        function go(n) {
+            // The slide going out stays visible underneath until the new one has faded in
+            Array.prototype.forEach.call(document.querySelectorAll('.slide.leaving'), function (el) { el.classList.remove('leaving'); });
+            if (i >= 0) {
+                var old = slides[i];
+                old.classList.remove('active');
+                old.classList.add('leaving');
+                setTimeout(function () { old.classList.remove('leaving'); }, fade * 1000 + 100);
+            }
+            // Coming round to the start again: new random order
+            if (n >= slides.length) { slides = order(); n = 0; }
+            i = (n + slides.length) % slides.length;
+            load(i); load(i + 1);
+            var s = slides[i];
+            // Restart the slow zoom each time a slide comes round again
+            var img = s.querySelector('.fg');
+            if (img && !s.classList.contains('leaving')) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
+            s.style.transitionDuration = fade + 's';
+            s.classList.add('active');
+            // Top left: no logo on the opening slide, the blog's logo on blog slides, otherwise QUADRI BAKRE
+            var blog = s.classList.contains('blog-slide'), none = s.classList.contains('no-brand');
+            brandPortfolio.classList.toggle('hidden', blog || none);
+            brandBlog.classList.toggle('hidden', !blog || none);
+            var p = s.querySelector('.prompt');
+            if (p) type(p);
+            clearTimeout(timer);
+            timer = setTimeout(function () { go(i + 1); }, seconds * 1000);
+        }
+
+        // Arrow keys move back and forward (handy on a TV or at an event)
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') go(i + 1);
+            if (e.key === 'ArrowLeft') go(i - 1);
+        });
+
+        function clock() {
+            var d = new Date();
+            document.getElementById('clock').textContent =
+                ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+        }
+        clock(); setInterval(clock, 10000);
+
+        // Reload every six hours so a screen left running picks up site changes
+        setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000);
+
+        slides = order();
+        go(0);
+    })();
+</script>
+</body>
+</html>

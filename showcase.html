@@ -2,95 +2,15 @@
 # A full-screen slideshow of my work, for a screensaver, desktop wallpaper or a TV.
 # It isn't in the menu or the sitemap, and search engines are asked not to list it.
 # It builds itself from the case studies and capabilities, so there's nothing to update here.
-# Add ?s=10 to the address for 10 seconds a slide (the default is 7).
-layout: null
+# Add ?s=20 to the address for 20 seconds a slide (the default is 10).
+# Add &f=2 as well to try a 2-second fade (the default is 1.5).
+# The design and timing are in _layouts/showcase.html; /showcase/all/ also adds the blog.
+layout: showcase
 title: Showcase
 permalink: /showcase/
 sitemap: false
 ---
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
-<head>
-{% include head.html %}
-    <meta name="robots" content="noindex">
-    <script>document.documentElement.setAttribute('data-theme', 'dark');</script>
-    <style>
-        html, body { height: 100%; overflow: hidden; }
-        body { background: #0d1117; cursor: none; margin: 0; }
-
-        .show { position: fixed; inset: 0; }
-        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; display: flex; align-items: center; justify-content: center; }
-        .slide.active { opacity: 1; z-index: 1; }
-
-        /* Photo slides: a blurred copy fills the screen, the real photo sits on top uncropped,
-           so portrait and landscape pictures both look right on any screen. */
-        .slide .bg { position: absolute; inset: -5%; background-size: cover; background-position: center; filter: blur(40px) brightness(0.35); }
-        .slide .fg { position: relative; max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; }
-        .slide.active .fg { animation: drift 9s ease-out forwards; }
-        @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
-
-        .caption {
-            position: absolute; left: 4vw; bottom: 9vh; max-width: 46vw;
-            background: rgba(13, 17, 23, 0.82); border-left: 3px solid #00FFCC;
-            padding: 1.4vw 1.8vw; opacity: 0; transform: translateY(12px);
-            transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
-        }
-        .slide.active .caption { opacity: 1; transform: none; }
-        .caption .tag { font-family: var(--font-mono); color: #00FFCC; font-size: 0.85rem; letter-spacing: 0.15em; }
-        .caption h2 { font-size: 1.9rem; line-height: 1.25; margin: 0.4rem 0; color: #ffffff; }
-        .caption p { color: #d0d0d0; font-size: 1.05rem; margin: 0; }
-
-        /* Text slides */
-        .text-slide { flex-direction: column; text-align: center; padding: 0 8vw; background: #161b22; }
-        .prompt { font-family: var(--font-mono); color: #00FFCC; font-size: 1.2rem; min-height: 1.6em; }
-        .prompt::after { content: '_'; animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-        .big-name { font-family: var(--font-mono); color: #ffffff; font-size: 5rem; letter-spacing: 0.05em; margin: 1.5rem 0 0.5rem; }
-        .sub { font-family: var(--font-mono); color: #00FFCC; font-size: 1.4rem; }
-        .strap { color: #8b949e; font-family: var(--font-mono); font-size: 0.95rem; margin-top: 2rem; letter-spacing: 0.1em; }
-
-        .cap-heading { font-family: var(--font-mono); color: #8b949e; letter-spacing: 0.2em; margin-bottom: 2.5rem; }
-        .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; width: 100%; max-width: 70rem; }
-        .cap-grid div {
-            font-family: var(--font-mono); font-weight: 700; color: #ffffff; font-size: 1.3rem;
-            border: 1px solid rgba(0, 255, 204, 0.35); background: #21262d; padding: 1.4rem 1rem;
-            opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .slide.active .cap-grid div { opacity: 1; transform: none; }
-        {%- for c in site.data.capabilities %}
-        .slide.active .cap-grid div:nth-child({{ forloop.index }}) { transition-delay: {{ forloop.index | times: 0.35 }}s; }
-        {%- endfor %}
-
-        .diagram-box { background: #ffffff; padding: 2vh 2vw; height: 78vh; aspect-ratio: 800 / 650; max-width: 90vw; }
-        .diagram-box svg { width: 100%; height: 100%; display: block; }
-        .diagram-cap { font-family: var(--font-mono); color: #8b949e; margin-top: 1.5vh; font-size: 0.9rem; }
-
-        /* Always on screen */
-        .brand, .clock { position: fixed; top: 3vh; z-index: 5; font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0.15em; }
-        .brand { left: 4vw; color: #ffffff; } .brand span { color: #00FFCC; }
-        .clock { right: 4vw; color: #8b949e; }
-        .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: #00FFCC; z-index: 5; width: 0; }
-
-        /* Gentler version for anyone who has reduced motion turned on */
-        @media (prefers-reduced-motion: reduce) {
-            .slide.active .fg { animation: none; }
-            .prompt::after { animation: none; }
-            .caption, .cap-grid div { transition: opacity 0.8s ease; transform: none; }
-        }
-        @media (max-aspect-ratio: 1/1) {
-            .caption { max-width: 88vw; right: 4vw; }
-            .cap-grid { grid-template-columns: repeat(2, 1fr); }
-            .big-name { font-size: 3rem; }
-        }
-    </style>
-</head>
-<body>
-<div class="brand">QUADRI <span>BAKRE</span></div>
-<div class="clock" id="clock"></div>
-
-<main class="show" id="show" aria-label="Slideshow of my work">
-
-    <section class="slide text-slide" data-type="intro">
+    <section class="slide text-slide no-brand">
         <div class="prompt" data-text="> www.quadribakre.com"></div>
         <h1 class="big-name">{{ site.data.profile.name | upcase }}</h1>
         <div class="sub">{{ site.data.profile.headline | upcase }}</div>
@@ -99,116 +19,14 @@ sitemap: false
 
 {%- assign projects = site.projects | sort: "order" %}
 {%- for p in projects %}
-    <section class="slide">
-        <div class="bg" data-bg="{{ p.hero }}"></div>
-        <img class="fg" data-src="{{ p.hero }}" alt="{{ p.hero_alt | escape }}">
-        <div class="caption">
-            <div class="tag">{{ p.category | upcase }}{% if p.status %} · {{ p.status | upcase }}{% endif %}</div>
-            <h2>{{ p.title }}</h2>
-            <p>{{ p.summary }}</p>
-        </div>
-    </section>
-    {%- for g in p.gallery limit: 4 %}
-    <section class="slide">
-        <div class="bg" data-bg="{{ g.image }}"></div>
-        <img class="fg" data-src="{{ g.image }}" alt="{{ g.alt | escape }}">
-        {%- if g.caption %}
-        <div class="caption">
-            <div class="tag">{{ p.title | upcase }}</div>
-            <p>{{ g.caption }}</p>
-        </div>
-        {%- endif %}
-    </section>
-    {%- endfor %}
-    {%- if p.diagram %}
-    <section class="slide text-slide">
-        <div class="diagram-box">{% include {{ p.diagram }} %}</div>
-        <div class="diagram-cap">{{ p.title | upcase }} · {{ p.diagram_caption | upcase }}</div>
-    </section>
-    {%- endif %}
+{% include showcase/project.html project=p photos=4 %}
 {%- endfor %}
 
-    <section class="slide text-slide">
-        <div class="cap-heading">CORE CAPABILITIES</div>
-        <div class="cap-grid">
-            {%- for c in site.data.capabilities %}
-            <div>{{ c.title }}</div>
-            {%- endfor %}
-        </div>
-    </section>
+{% include showcase/capabilities.html %}
 
-    <section class="slide text-slide" data-type="intro">
+    <section class="slide text-slide">
         <div class="prompt" data-text="> get in touch"></div>
         <h2 class="big-name">WWW.QUADRIBAKRE.COM</h2>
         <div class="sub">{{ site.data.profile.email | upcase }}</div>
         <div class="strap">{{ site.data.profile.location | upcase }}</div>
     </section>
-
-</main>
-<div class="progress" id="progress"></div>
-
-<script>
-    (function () {
-        var params = new URLSearchParams(location.search);
-        var seconds = Math.max(3, parseInt(params.get('s'), 10) || 7);
-        var slides = document.querySelectorAll('.slide');
-        var bar = document.getElementById('progress');
-        var i = -1, timer = null;
-
-        // Pictures load only when their slide is next, so the page starts quickly
-        function load(n) {
-            var s = slides[n % slides.length];
-            var img = s.querySelector('.fg'), bg = s.querySelector('.bg');
-            if (img && !img.src) img.src = img.getAttribute('data-src');
-            if (bg && !bg.style.backgroundImage) bg.style.backgroundImage = 'url("' + bg.getAttribute('data-bg') + '")';
-        }
-
-        // Types the "> ..." line on the first and last slides
-        function type(el) {
-            var text = el.getAttribute('data-text'), n = 0;
-            el.textContent = '';
-            var t = setInterval(function () {
-                el.textContent = text.slice(0, ++n);
-                if (n >= text.length) clearInterval(t);
-            }, 70);
-        }
-
-        function go(n) {
-            if (i >= 0) slides[i].classList.remove('active');
-            i = (n + slides.length) % slides.length;
-            load(i); load(i + 1);
-            var s = slides[i];
-            // Restart the slow zoom each time a slide comes round again
-            var img = s.querySelector('.fg');
-            if (img) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
-            s.classList.add('active');
-            var p = s.querySelector('.prompt');
-            if (p) type(p);
-            bar.style.transition = 'none'; bar.style.width = '0';
-            void bar.offsetWidth;
-            bar.style.transition = 'width ' + seconds + 's linear'; bar.style.width = '100%';
-            clearTimeout(timer);
-            timer = setTimeout(function () { go(i + 1); }, seconds * 1000);
-        }
-
-        // Arrow keys move back and forward (handy on a TV or at an event)
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowRight') go(i + 1);
-            if (e.key === 'ArrowLeft') go(i - 1);
-        });
-
-        function clock() {
-            var d = new Date();
-            document.getElementById('clock').textContent =
-                ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-        }
-        clock(); setInterval(clock, 10000);
-
-        // Reload every six hours so a screen left running picks up site changes
-        setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000);
-
-        go(0);
-    })();
-</script>
-</body>
-</html>

@@ -1,0 +1,9 @@
+{%- comment -%} The Core Capabilities titles, appearing one by one (from _data/capabilities.yml) {%- endcomment %}
+    <section class="slide text-slide">
+        <div class="cap-heading">CORE CAPABILITIES</div>
+        <div class="cap-grid">
+            {%- for c in site.data.capabilities %}
+            <div>{{ c.title }}</div>
+            {%- endfor %}
+        </div>
+    </section>

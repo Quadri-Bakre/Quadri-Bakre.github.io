@@ -1,11 +1,14 @@
 # Builds the site with Jekyll and publishes it to GitHub Pages
-# every time something is pushed to the main branch.
+# every time something is pushed to the main branch, and once a day
+# so the combined showcase (/showcase/all/) picks up new blog posts.
 name: Build and publish site
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
 
 permissions:
   contents: read
@@ -29,6 +32,9 @@ jobs:
         with:
           ruby-version: "3.4"
           bundler-cache: true
+
+      - name: Copy the newest blog posts for the combined showcase
+        run: ruby tools/fetch-blog.rb
 
       - name: Set up Pages
         id: pages

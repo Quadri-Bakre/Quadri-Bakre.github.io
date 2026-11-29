@@ -1,0 +1,46 @@
+---
+# The showcase with my blog mixed in: case studies and the newest blog posts in a random order.
+# Unlisted like /showcase/ (not in the menu or sitemap, search engines asked not to list it).
+# Blog posts come from _data/blog_showcase.json, which tools/fetch-blog.rb copies from quadavpro.com
+# when GitHub publishes the site and once a day. Without that file, it shows the portfolio only.
+# Add ?s=20 to the address for 20 seconds a slide (the default is 10).
+# Add &f=2 as well to try a 2-second fade (the default is 1.5).
+layout: showcase
+title: "Showcase: Work and Blog"
+permalink: /showcase/all/
+sitemap: false
+shuffle: true
+---
+    <section class="slide text-slide no-brand">
+        <div class="prompt" data-text="> quadribakre.com + quadavpro.com"></div>
+        <h1 class="big-name">{{ site.data.profile.name | upcase }}</h1>
+        <div class="sub">{{ site.data.profile.headline | upcase }}</div>
+        <div class="strap">PORTFOLIO · WWW.QUADRIBAKRE.COM &nbsp;|&nbsp; BLOG · QUADAVPRO.COM</div>
+    </section>
+
+{%- comment -%}
+The case studies (each with its banner and 2 photos) and the blog posts are mixed into a random order,
+new each time the slideshow comes round (shuffle: true above). The opening and closing slides stay put.
+Each <div class="unit"> is one group that stays together.
+{%- endcomment %}
+{%- assign projects = site.projects | sort: "order" %}
+{%- for p in projects %}
+    <div class="unit">
+{% include showcase/project.html project=p photos=2 %}
+    </div>
+{%- endfor %}
+{%- for post in site.data.blog_showcase %}
+    <div class="unit">
+{% include showcase/blog-post.html post=post %}
+    </div>
+{%- endfor %}
+
+{% include showcase/capabilities.html %}
+
+    <section class="slide text-slide">
+        <div class="prompt" data-text="> get in touch"></div>
+        <h2 class="big-name smaller">WWW.QUADRIBAKRE.COM</h2>
+        <h2 class="big-name smaller">QUADAVPRO.COM</h2>
+        <div class="sub">{{ site.data.profile.email | upcase }}</div>
+        <div class="strap">{{ site.data.profile.location | upcase }}</div>
+    </section>

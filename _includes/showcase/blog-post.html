@@ -1,0 +1,18 @@
+{%- comment -%}
+One blog post in a showcase: its cover picture, title and description.
+The list comes from _data/blog_showcase.json, copied from quadavpro.com by tools/fetch-blog.rb.
+Use: {% include showcase/blog-post.html post=post %}
+{%- endcomment -%}
+{%- assign post = include.post %}
+    <section class="slide blog-slide{% unless post.cover %} text-slide{% endunless %}">
+        {%- if post.cover %}
+        <div class="bg" data-bg="{{ post.cover }}"></div>
+        <img class="fg" data-src="{{ post.cover }}" alt="{{ post.cover_alt | escape }}">
+        {%- endif %}
+        <div class="caption blog">
+            <div class="tag">QUADAVPRO BLOG <span>·</span> {{ post.category | upcase }} <span>·</span> {{ post.date | upcase }}</div>
+            <h2>{{ post.title }}</h2>
+            {%- if post.description != "" %}<p>{{ post.description }}</p>{% endif %}
+            <div class="link">{{ post.url | remove: "https://" | remove: "http://" }}</div>
+        </div>
+    </section>

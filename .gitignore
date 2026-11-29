@@ -17,3 +17,8 @@ desktop.ini
 # Private material never belongs in this public repo
 About Me/
 private/
+
+# Blog posts for /showcase/all/, copied from quadavpro.com by tools/fetch-blog.rb
+# when the site is published (never stored in the repo)
+_data/blog_showcase.json
+assets/images/blog/

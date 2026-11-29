@@ -45,3 +45,4 @@ exclude:
   - .vscode
   - .obsidian
   - node_modules
+  - tools
