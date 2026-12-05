@@ -36,6 +36,11 @@ jobs:
       - name: Copy the newest blog posts for the combined showcase
         run: ruby tools/fetch-blog.rb
 
+      # Stops the publish if any picture carries Content Credentials (C2PA),
+      # GPS or camera details. Runs after the blog copy so its pictures are checked too.
+      - name: Check pictures for hidden data
+        run: ruby tools/check-images.rb
+
       - name: Set up Pages
         id: pages
         uses: actions/configure-pages@v5
