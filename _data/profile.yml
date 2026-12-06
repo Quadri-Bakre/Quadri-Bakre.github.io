@@ -55,8 +55,8 @@ skills_grid:
   - label: COMMISSIONING
     detail: Test schedules, as-built records, config backups
 
-# Leave empty until the web CV is ready; the Download CV button only shows when this is set
-cv_file: /assets/cv/quadri-bakre-cv.pdf
+# The Download CV button only shows when this is set; leave it "" to hide the button
+cv_file: ""
 
 # ---------- Contact section ----------
 current_focus: Network design, AV-over-IP, control programming, commissioning and QA
